@@ -216,6 +216,9 @@ body::after{display:none}
 .wipe{position:fixed;inset:0;z-index:50;visibility:hidden;background:#0d0d0d;border-left:14px solid #fff;border-right:14px solid #fff}
 .rv.snap>*{transition:none}
 .rv>*{translate:0 90px}
+html{scroll-behavior:auto}
+.rv>*{opacity:1!important;translate:none!important;clip-path:none!important;transition:none!important}
+.pc{animation:none!important}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23b31b2b%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%225%22/%3E%3Cpath%20d%3D%22M26%208v10M38%208v10M26%2046v10M38%2046v10M8%2026h10M8%2038h10M46%2026h10M46%2038h10%22/%3E%3C/g%3E%3Crect%20x%3D%2227%22%20y%3D%2227%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 </head>
@@ -580,30 +583,6 @@ body::after{display:none}
   })},{rootMargin:'0px 0px -25% 0px'});
   var out=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)e.target.classList.remove('in')})});
   secs.forEach(function(s){s.classList.add('rv');io.observe(s);out.observe(s)});
-})();
-</script>
-<script>
-(function(){
-  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,busy=false;
-  var w=document.createElement('div');w.className='wipe';w.setAttribute('aria-hidden','true');document.body.appendChild(w);
-  function run(frames){return w.animate(frames,{duration:420,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished}
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('aside nav a');
-    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||!w.animate)return;
-    var s=document.getElementById(a.getAttribute('href').slice(1));
-    if(!s)return;
-    e.preventDefault();if(busy)return;busy=true;
-    w.style.visibility='visible';
-    run(calm?[{opacity:0},{opacity:1}]:[{transform:'translateX(-105%)'},{transform:'none'}]).then(function(){
-      s.classList.add('snap');s.classList.remove('in');
-      s.scrollIntoView({behavior:'instant'});
-      history.pushState(null,'',a.getAttribute('href'));
-      setTimeout(function(){
-        s.classList.remove('snap');s.classList.add('in');
-        run(calm?[{opacity:1},{opacity:0}]:[{transform:'none'},{transform:'translateX(105%)'}]).then(function(){w.style.visibility='hidden';busy=false});
-      },120);
-    });
-  });
 })();
 </script>
 </body>
